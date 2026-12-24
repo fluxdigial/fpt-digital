@@ -1,0 +1,9 @@
+{
+  "name": "fpt-digital",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "fpt-digital", "database_id": "18291004-b9dc-403f-896c-d0f10eb59799", "migrations_dir": "migrations" }
+  ]
+}

@@ -1,0 +1,4 @@
+ADMIN_PASSWORD=doi-mat-khau-admin
+WRITER_PASSWORD=doi-mat-khau-writer
+STAFF_PASSWORD=doi-mat-khau-staff
+SESSION_SECRET=thay-bang-chuoi-bi-mat-ngau-nhien-dai

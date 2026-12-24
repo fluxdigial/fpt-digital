@@ -1,0 +1,18 @@
+{
+  "name": "fpt-digital",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i scripts/tailwind.css -o public/tailwind.css --minify",
+    "db:local": "wrangler d1 migrations apply fpt-digital --local && wrangler d1 execute fpt-digital --local --file=scripts/seed.sql",
+    "db:remote": "wrangler d1 migrations apply fpt-digital --remote && wrangler d1 execute fpt-digital --remote --file=scripts/seed.sql",
+    "dev": "npm run build:css && wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build:css && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

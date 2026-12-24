@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f36f21" />
+  <title>Đăng nhập | FPT Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light; font-family: Inter, Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #172033; background: #f5f7fb; display: grid; place-items: center; padding: 24px; }
+    .shell { width: min(100%, 980px); min-height: 570px; display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden; background: #fff; border: 1px solid #e8ebf1; border-radius: 24px; box-shadow: 0 24px 70px rgba(22, 34, 55, .10); }
+    .visual { position: relative; padding: 54px 48px; color: #fff; background: linear-gradient(145deg, #f36f21 0%, #e85b16 58%, #b94612 100%); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .visual:before, .visual:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; pointer-events: none; }
+    .visual:before { width: 440px; height: 440px; right: -210px; top: -150px; }
+    .visual:after { width: 340px; height: 340px; right: -160px; top: -100px; }
+    .brand, .visual-copy, .visual-foot { position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #e85b16; background: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.8px; }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .2px; }
+    .brand-sub { margin-top: 4px; font-size: 11px; color: rgba(255,255,255,.78); }
+    .visual-copy { max-width: 390px; margin-top: 50px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.75); }
+    h1 { margin: 17px 0 16px; font-size: clamp(32px, 4vw, 46px); line-height: 1.13; letter-spacing: -1.8px; }
+    .visual-copy p { max-width: 340px; margin: 0; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.8; }
+    .visual-foot { font-size: 11px; color: rgba(255,255,255,.68); }
+    .form-panel { display: flex; align-items: center; justify-content: center; padding: 54px 48px; }
+    .form-wrap { width: 100%; max-width: 340px; }
+    .mobile-brand { display: none; }
+    .form-kicker { color: #e96720; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+    h2 { margin: 12px 0 9px; font-size: 28px; letter-spacing: -.8px; }
+    .intro { margin: 0 0 32px; color: #7a8495; font-size: 13px; line-height: 1.65; }
+    label { display: block; margin: 0 0 9px; color: #344054; font-size: 12px; font-weight: 700; }
+    .field { margin-bottom: 20px; }
+    input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #dce1e9; border-radius: 10px; outline: none; background: #fff; color: #172033; font: inherit; font-size: 13px; transition: border .18s, box-shadow .18s; }
+    input:focus { border-color: #ed762f; box-shadow: 0 0 0 3px rgba(237,118,47,.12); }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 76px; }
+    .toggle { position: absolute; top: 0; right: 10px; height: 48px; border: 0; background: transparent; color: #8a93a2; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .submit { width: 100%; height: 49px; margin-top: 8px; border: 0; border-radius: 10px; color: #fff; background: #ed6b22; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(237,107,34,.20); transition: background .18s, transform .18s; }
+    .submit:hover { background: #d95713; transform: translateY(-1px); }
+    .submit:disabled { opacity: .65; cursor: wait; transform: none; }
+    .error { display: none; margin: 0 0 16px; padding: 11px 12px; border: 1px solid #fecaca; border-radius: 9px; color: #b42318; background: #fff5f5; font-size: 12px; line-height: 1.5; }
+    .error.show { display: block; }
+    .secure-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 23px; color: #98a1af; font-size: 10px; }
+    .secure-note svg { width: 13px; height: 13px; }
+    @media (max-width: 700px) {
+      body { padding: 14px; background: #fff; }
+      .shell { min-height: 0; display: block; border: 0; border-radius: 0; box-shadow: none; }
+      .visual { display: none; }
+      .form-panel { padding: 24px 8px; }
+      .form-wrap { max-width: 390px; }
+      .mobile-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 54px; }
+      .mobile-brand .brand-mark { color: #fff; background: #ed6b22; }
+      .mobile-brand .brand-name { color: #172033; }
+      .mobile-brand .brand-sub { color: #8a93a2; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="visual" aria-label="FPT Digital">
+      <div class="brand">
+        <div class="brand-mark">FPT</div>
+        <div><div class="brand-name">FPT SCHOOL HÀ TĨNH</div><div class="brand-sub">Digital Management</div></div>
+      </div>
+      <div class="visual-copy">
+        <div class="eyebrow">FPT DIGITAL WORKSPACE</div>
+        <h1>Quản lý công việc.<br />Kết nối hiệu quả.</h1>
+        <p>Không gian quản lý nội dung website và hoạt động quảng cáo tập trung dành cho đội ngũ FPT School Hà Tĩnh.</p>
+      </div>
+      <div class="visual-foot">© FPT School Hà Tĩnh · Digital Management</div>
+    </section>
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="mobile-brand">
+          <div class="brand-mark">FPT</div>
+          <div><div class="brand-name">FPT SCHOOL HÀ TĨNH</div><div class="brand-sub">Digital Management</div></div>
+        </div>
+        <div class="form-kicker">Welcome back</div>
+        <h2>Đăng nhập</h2>
+        <p class="intro">Đăng nhập bằng tài khoản được cấp để tiếp tục làm việc.</p>
+        <div id="loginError" class="error" role="alert" aria-live="polite"></div>
+        <form id="loginForm">
+          <div class="field">
+            <label for="username">Tên đăng nhập</label>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập" required autofocus />
+          </div>
+          <div class="field">
+            <label for="password">Mật khẩu</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required />
+              <button class="toggle" id="togglePassword" type="button" aria-label="Hiện mật khẩu">Hiện</button>
+            </div>
+          </div>
+          <button class="submit" id="submitButton" type="submit">Đăng nhập</button>
+        </form>
+        <div class="secure-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg>
+          Kết nối bảo mật · Chỉ dành cho nhân sự được cấp quyền
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('loginForm');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const errorBox = document.getElementById('loginError');
+    const submitButton = document.getElementById('submitButton');
+    document.getElementById('togglePassword').addEventListener('click', (event) => {
+      const visible = password.type === 'password';
+      password.type = visible ? 'text' : 'password';
+      event.currentTarget.textContent = visible ? 'Ẩn' : 'Hiện';
+      event.currentTarget.setAttribute('aria-label', visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.classList.remove('show');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Đang đăng nhập...';
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: username.value.trim(), password: password.value })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Không thể đăng nhập. Vui lòng thử lại.');
+        window.location.replace('/');
+      } catch (error) {
+        errorBox.textContent = error.message || 'Đã xảy ra lỗi. Vui lòng thử lại.';
+        errorBox.classList.add('show');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Đăng nhập';
+        password.focus();
+      }
+    });
+  </script>
+</body>
+</html>

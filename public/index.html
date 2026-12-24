@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Digital (Website & Ads) - FPT School Hà Tĩnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/tailwind.css" />
+</head>
+<body class="density-compact overflow-x-hidden">
+
+  <!-- Mobile backdrop -->
+  <div id="mobileBackdrop" onclick="setMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-slate-900/45 lg:hidden"></div>
+
+  <div class="min-h-screen flex w-full">
+    <!-- FIXED COLLAPSIBLE LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0">
+      <div class="flex flex-col min-h-0">
+        <!-- Brand -->
+        <div class="h-[52px] px-3 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-fpt-orange flex items-center justify-center text-white font-extrabold text-xs shrink-0 shadow-sm">
+              FPT
+            </div>
+            <div class="sidebar-hide leading-tight min-w-0">
+              <div class="text-xs font-extrabold text-slate-900 truncate">FPT School Hà Tĩnh</div>
+              <div class="text-[10px] font-semibold text-fpt-orange truncate">Digital Management</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebarCollapse()" title="Thu gọn / Mở rộng" class="hidden lg:flex w-7 h-7 rounded-lg items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+            <svg id="collapseIcon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="p-2.5 space-y-4 overflow-y-auto">
+          <div>
+            <div class="sidebar-hide px-2.5 mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Quản lý Website</div>
+            <div class="space-y-1">
+              <button type="button" id="nav-website" onclick="switchView('website')" class="sidebar-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold bg-blue-50 text-fpt-blue">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                  </svg>
+                  <span class="sidebar-hide truncate">Danh sách bài viết</span>
+                </span>
+                <span id="badgeWebsiteCount" class="sidebar-hide text-[10px] px-1.5 py-0.5 rounded bg-white border border-blue-200 font-bold">15</span>
+              </button>
+
+              <button type="button" id="nav-brief" onclick="openBriefDrawer()" class="sidebar-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                  </svg>
+                  <span class="sidebar-hide truncate">Lên nội dung / Brief SEO</span>
+                </span>
+                <span class="sidebar-hide text-[9px] px-1.5 py-0.5 rounded bg-orange-50 text-fpt-orange border border-orange-200 font-bold">SEO</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="sidebar-hide px-2.5 mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Quản lý Quảng cáo</div>
+            <div class="space-y-1">
+              <button type="button" id="nav-ads" onclick="switchView('ads')" class="sidebar-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282" />
+                  </svg>
+                  <span class="sidebar-hide truncate">Danh sách Ads & Xét duyệt</span>
+                </span>
+                <span id="badgePendingAds" class="sidebar-hide text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">0</span>
+              </button>
+
+              <button type="button" id="nav-comments" onclick="switchView('comments')" class="sidebar-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                  </svg>
+                  <span class="sidebar-hide truncate">Nhận xét nội dung</span>
+                </span>
+                <span id="badgeCommentsCount" class="sidebar-hide text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SEO Progress & Import/Export -->
+          <div class="sidebar-hide p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between font-semibold">
+              <span class="text-slate-600">Tiến độ SEO</span>
+              <span id="seoProgressText" class="text-emerald-600 font-bold">0/15</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+              <div id="seoProgressBar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-500">
+              <span>Có Traffic Ads</span>
+              <span id="adsTrafficCountText" class="font-bold text-fpt-orange">0 bài</span>
+            </div>
+            <div class="pt-1.5 border-t border-slate-200 grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="exportJSON()" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-700 hover:bg-slate-100">Xuất JSON</button>
+              <button type="button" onclick="exportCSV()" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-700 hover:bg-slate-100">Xuất CSV</button>
+              <button type="button" onclick="triggerImport('json')" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px] font-semibold text-fpt-blue hover:bg-blue-50">Nhập JSON</button>
+              <button type="button" onclick="triggerImport('csv')" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px] font-semibold text-fpt-blue hover:bg-blue-50">Nhập CSV</button>
+            </div>
+            <input id="importFileInput" type="file" class="hidden" onchange="handleImportFile(event)" />
+          </div>
+        </nav>
+      </div>
+
+      <!-- Footer Role Switcher & Reset -->
+      <div class="p-2.5 border-t border-slate-200 space-y-2 shrink-0">
+        <div class="sidebar-hide">
+          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Vai trò</label>
+          <select id="roleSelect" onchange="changeRole(this.value)" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-800">
+            <option value="manager">Quản lý (Admin)</option>
+            <option value="writer">Người viết bài (Writer)</option>
+            <option value="staff">Nhân viên (Ads/Hỗ trợ)</option>
+          </select>
+        </div>
+        <button type="button" onclick="resetSeedData()" class="sidebar-nav-btn w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span class="sidebar-hide">Khôi phục mẫu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Compact 52px Top Bar -->
+      <header class="sticky top-0 z-30 h-[52px] bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" onclick="setMobileSidebar(true)" class="lg:hidden p-1.5 rounded-lg text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+          <h1 id="pageTitle" class="text-sm font-extrabold text-slate-900 truncate">Danh sách bài viết Website</h1>
+          <span id="pageCountPill" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-fpt-orange border border-orange-200">15 bài</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-1 max-w-2xl justify-end">
+          <div class="relative flex-1 max-w-[250px]">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="searchInput" type="text" oninput="renderActiveView()" placeholder="Tìm tiêu đề, keyword, slug..." class="w-full pl-8 pr-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-fpt-blue/25" />
+          </div>
+
+          <button type="button" id="adsOnlyBtn" onclick="toggleAdsFilter()" class="px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-orange-50 hover:text-fpt-orange text-[11px] font-semibold text-slate-600 shrink-0">
+            Ads Tag
+          </button>
+
+          <button type="button" onclick="toggleDensity()" class="hidden sm:inline-flex px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-600 shrink-0">
+            <span id="densityText">Compact</span>
+          </button>
+
+          <button type="button" onclick="resetSeedData()" title="Khôi phục dữ liệu mẫu" class="hidden md:inline-flex px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-600 shrink-0">
+            Reset mẫu
+          </button>
+
+          <button type="button" id="primaryActionBtn" onclick="openArticleModal()" class="px-2.5 py-1.5 rounded-lg bg-fpt-orange hover:bg-fpt-orange-dark text-white text-xs font-semibold shadow-sm shrink-0">
+            + Thêm bài viết
+          </button>
+          <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-slate-200">
+            <span id="signedInUser" class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">Đang đăng nhập</span>
+            <button type="button" id="openChangePassword" class="px-2 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-700 whitespace-nowrap">Đổi mật khẩu</button>
+            <button type="button" id="logoutButton" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-semibold whitespace-nowrap">Đăng xuất</button>
+          </div>
+          <div class="flex sm:hidden items-center gap-1">
+            <button type="button" id="openChangePasswordMobile" aria-label="Đổi mật khẩu" title="Đổi mật khẩu" class="px-2 py-1.5 rounded-lg border border-slate-200 text-[11px]">Đổi MK</button>
+            <button type="button" id="logoutButtonMobile" class="px-2 py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-semibold">Thoát</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main class="flex-1 p-3 sm:p-4 space-y-3 min-w-0">
+        <!-- WEBSITE ARTICLES VIEW -->
+        <section id="viewWebsite">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table id="websiteTable" class="w-full text-left border-collapse min-w-[840px]">
+                <thead class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="py-2 pl-3 pr-1 w-12">#</th>
+                    <th class="py-2 px-2.5 w-[440px]">Tiêu đề, Trạng thái & Thao tác</th>
+                    <th class="py-2 px-2 w-[220px]">Từ khóa / Slug</th>
+                    <th class="py-2 px-2 w-[160px] whitespace-nowrap">Chủ đề</th>
+                    <th class="py-2 px-2 w-[190px]">Outbound / Inbound</th>
+                  </tr>
+                </thead>
+                <tbody id="websiteTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div id="websiteEmpty" class="hidden py-10 text-center text-xs text-slate-500">Không có bài viết nào khớp bộ lọc.</div>
+          </div>
+        </section>
+
+        <!-- ADS MANAGEMENT VIEW (3-TIER: CAMPAIGN -> AD SET -> AD + CONFIG DRAWER) -->
+        <section id="viewAds" class="hidden space-y-3">
+          <div id="roleNotice" class="rounded-xl px-3.5 py-2 border text-xs flex flex-wrap items-center justify-between gap-2"></div>
+
+          <!-- KPI Summary Strip -->
+          <div id="adsKpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+          <!-- Toolbar -->
+          <div class="bg-white rounded-xl border border-slate-200 p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                <button type="button" id="adsTab-campaigns" onclick="setAdsLevel('campaigns')" class="px-3 py-1 rounded-md text-xs font-bold bg-white text-fpt-blue shadow-sm">
+                  Chiến dịch <span id="cntCampaigns" class="ml-1 text-[10px] opacity-75">0</span>
+                </button>
+                <button type="button" id="adsTab-adsets" onclick="setAdsLevel('adsets')" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">
+                  Nhóm chiến dịch <span id="cntAdsets" class="ml-1 text-[10px] opacity-75">0</span>
+                </button>
+                <button type="button" id="adsTab-ads" onclick="setAdsLevel('ads')" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">
+                  Quảng cáo <span id="cntAds" class="ml-1 text-[10px] opacity-75">0</span>
+                </button>
+              </div>
+              <div id="adsBreadcrumb" class="flex flex-wrap items-center gap-1 text-[11px] text-slate-500 ml-1"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select id="adsApprovalFilter" onchange="renderAdsView()" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700">
+                <option value="all">Tất cả duyệt</option>
+                <option value="Chờ duyệt">Chờ duyệt</option>
+                <option value="Đã duyệt">Đã duyệt</option>
+                <option value="Yêu cầu sửa">Yêu cầu sửa</option>
+              </select>
+              <button type="button" onclick="openAdsConfigDrawer(state.adsLevel, null)" class="px-2.5 py-1.5 rounded-lg bg-fpt-orange text-white text-xs font-semibold hover:bg-fpt-orange-dark">
+                + Cấu hình mới
+              </button>
+            </div>
+          </div>
+
+          <!-- Hierarchy Table Container -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[920px]">
+                <thead id="adsTableHead" class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500"></thead>
+                <tbody id="adsTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+              </table>
+            </div>
+            <div id="adsEmpty" class="hidden py-10 text-center text-xs text-slate-500">Không có mục nào khớp bộ lọc hiện tại.</div>
+          </div>
+        </section>
+
+        <!-- COMMENTS HUB VIEW -->
+        <section id="viewComments" class="hidden space-y-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Tổng hợp nhận xét nội dung Quảng cáo</h2>
+              <p class="text-xs text-slate-500">Bấm vào từng chiến dịch để mở ngăn kéo phản hồi theo thời gian thực.</p>
+            </div>
+            <button type="button" onclick="switchView('ads')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">← Danh sách Ads</button>
+          </div>
+          <div id="commentsHubGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Hover Tooltip -->
+  <div id="hoverInfoBox" class="info-box"></div>
+
+  <!-- Toast message -->
+  <div id="toastBox" class="hidden fixed bottom-4 right-4 z-[130] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl border border-slate-700"></div>
+
+  <!-- ARTICLE ADD/EDIT MODAL -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="articleModalTitle" class="text-sm font-bold text-slate-900">Thêm bài viết Website</h3>
+        <button type="button" onclick="closeArticleModal()" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveArticleModal(event)" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="artId" />
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tiêu đề bài viết *</label>
+          <input id="artTitle" required type="text" oninput="autoFillSlug()" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Từ khóa SEO</label>
+            <input id="artKeyword" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Slug</label>
+            <input id="artSlug" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">URL bài viết <span id="artUrlRequiredStar" class="hidden text-rose-600">*</span></label>
+            <input id="artUrl" type="text" placeholder="https://fptschool.edu.vn/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Chủ đề</label>
+            <input id="artCategory" type="text" value="Tuyển sinh" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Trạng thái</label>
+            <select id="artStatus" onchange="toggleModalUrlRequired()" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option value="Hoàn thành">Hoàn thành</option>
+              <option value="Đang lên kế hoạch">Đang lên kế hoạch</option>
+              <option value="Đang viết">Đang viết</option>
+              <option value="Chờ duyệt">Chờ duyệt</option>
+              <option value="Cần sửa">Cần sửa</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Outbound / Inbound</label>
+            <input id="artLinks" type="text" placeholder="VD: Out: /hoc-bong | In: 4 bài" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Người tạo</label>
+            <input id="artAuthor" type="text" value="Nguyễn Văn Quyền" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Outbound (hàng trên)</label>
+            <input id="artOutbound" type="text" placeholder="VD: /hoc-bong, /tuyen-sinh" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Inbound (hàng dưới)</label>
+            <input id="artInbound" type="text" placeholder="VD: 4 bài liên kết" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Deadline (Ngày & giờ)</label>
+            <input id="artDeadline" type="datetime-local" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="document.getElementById('artDeadline').value = ''" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold w-full">
+              Xóa deadline
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Ghi chú SEO</label>
+          <textarea id="artNote" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+        </div>
+        <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+          <input id="artManualAdsTag" type="checkbox" class="rounded border-slate-300" />
+          Gắn Tag Traffic Ads thủ công cho bài viết này
+        </label>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeArticleModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Hủy</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-fpt-blue text-white font-semibold">Lưu bài viết</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REQUIRED URL MODAL WHEN SWITCHING TO "Hoàn thành" -->
+  <div id="requireUrlModal" class="hidden fixed inset-0 z-[70] bg-slate-900/55 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-emerald-50 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase text-emerald-700">Bắt buộc nhập URL</div>
+          <h3 class="text-sm font-bold text-slate-900">Chuyển trạng thái sang Hoàn thành</h3>
+        </div>
+        <button type="button" onclick="cancelRequireUrl()" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <form onsubmit="confirmRequireUrl(event)" class="p-5 space-y-3 text-xs">
+        <p id="requireUrlArticleTitle" class="font-semibold text-slate-800"></p>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">URL bài viết hợp lệ *</label>
+          <input id="requireUrlInput" required type="text" placeholder="https://fptschool.edu.vn/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          <p id="requireUrlError" class="hidden text-[11px] text-rose-600 mt-1">Vui lòng nhập URL hợp lệ (http://, https:// hoặc /duong-dan).</p>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="cancelRequireUrl()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Hủy</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold">Lưu & Hoàn thành</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUICK DEADLINE MODAL (ADMIN & WRITER) -->
+  <div id="deadlineModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <div class="text-[10px] font-bold uppercase text-fpt-orange">Cập nhật Deadline</div>
+          <h3 id="deadlineModalTitle" class="text-sm font-bold text-slate-900 truncate max-w-[320px]"></h3>
+        </div>
+        <button type="button" onclick="closeDeadlineModal()" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveQuickDeadline(event)" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="deadlineArtId" />
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Thời hạn hoàn thành</label>
+          <input id="deadlineInput" type="datetime-local" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+        </div>
+        <div id="deadlineMetaInfo" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1"></div>
+        <div id="deadlineHistoryBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1 max-h-40 overflow-y-auto"></div>
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <button type="button" onclick="clearQuickDeadline()" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-semibold">Xóa deadline</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeDeadlineModal()" class="px-3.5 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-fpt-orange text-white font-semibold">Lưu</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTENT BRIEF & CANNIBALIZATION DRAWER -->
+  <div id="briefDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex justify-end">
+    <div class="drawer-anim bg-white w-full max-w-xl h-full shadow-2xl flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <div class="text-[10px] font-bold uppercase text-fpt-orange">SEO Content Brief & Kiểm tra Intent</div>
+          <h3 id="briefDrawerHeaderTitle" class="text-sm font-bold text-slate-900">Lên nội dung / Brief SEO</h3>
+        </div>
+        <button type="button" onclick="closeBriefDrawer()" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3.5 overflow-y-auto flex-1 text-xs">
+        <input type="hidden" id="briefArticleId" />
+        <div id="briefMetaCard" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2"></div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tiêu đề H1</label>
+          <input id="briefTitle" type="text" oninput="evaluateCannibalization()" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Từ khóa chính</label>
+            <input id="briefKeyword" type="text" oninput="evaluateCannibalization()" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Slug</label>
+            <input id="briefSlug" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Trạng thái</label>
+            <select id="briefStatus" onchange="toggleBriefUrlRequired()" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option value="Đang lên kế hoạch">Đang lên kế hoạch</option>
+              <option value="Đang viết">Đang viết</option>
+              <option value="Chờ duyệt">Chờ duyệt</option>
+              <option value="Cần sửa">Cần sửa</option>
+              <option value="Hoàn thành">Hoàn thành</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">URL (bắt buộc nếu Hoàn thành)</label>
+            <input id="briefUrl" type="text" placeholder="https://fptschool.edu.vn/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div id="briefLinksBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-2.5 rounded-xl bg-blue-50/60 border border-blue-200">
+            <div class="text-[10px] font-extrabold text-fpt-blue uppercase mb-1">Outbound</div>
+            <div id="briefOutboundVal" class="text-[11px] text-slate-700 break-all">—</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <div class="text-[10px] font-extrabold text-emerald-700 uppercase mb-1">Inbound</div>
+            <div id="briefInboundVal" class="text-[11px] text-slate-700 break-all">—</div>
+          </div>
+        </div>
+        <div id="cannibalResult" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-600"></div>
+        <div id="briefLinkedAdsBox" class="hidden p-3 rounded-xl bg-orange-50/60 border border-orange-200 space-y-1"></div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Ghi chú rà soát / Dàn ý SEO</label>
+          <textarea id="briefOutline" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Nhập ghi chú SEO, intent hoặc dàn ý H2/H3..."></textarea>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 mb-1.5">7 cặp Cannibalization cần lưu ý (FPT School Hà Tĩnh)</div>
+          <ul class="space-y-1 text-[11px] text-slate-600 bg-amber-50/70 border border-amber-200 rounded-xl p-3">
+            <li>1. Quy chế tuyển sinh vs Tuyển sinh lớp 10</li>
+            <li>2. Học bổng học thuật vs Học bổng Hành trình Tỏa sáng</li>
+            <li>3. Mô hình bán trú vs Bếp ăn bán trú</li>
+            <li>4. SMART vs PDP (chương trình phát triển cá nhân)</li>
+            <li>5. EN-GLOBAL vs Học bổng tiếng Anh</li>
+            <li>6. Tổ hợp Giáo dục FPT Hà Tĩnh cất nóc vs Light Up Hà Tĩnh</li>
+            <li>7. Xe tuyến đưa đón vs Quy chế nhập học</li>
+          </ul>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap justify-between gap-2">
+        <button type="button" onclick="copyBriefPack()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100">Copy Brief</button>
+        <div class="flex gap-2">
+          <button type="button" id="briefSaveExistingBtn" onclick="saveBriefToExistingArticle()" class="hidden px-4 py-2 rounded-xl bg-fpt-blue text-white text-xs font-semibold hover:opacity-95">Lưu vào bài viết</button>
+          <button type="button" onclick="createArticleFromBrief()" class="px-4 py-2 rounded-xl bg-fpt-orange text-white text-xs font-semibold hover:bg-fpt-orange-dark">+ Tạo bài mới</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADS CONFIG DRAWER (CAMPAIGN / AD SET / AD) -->
+  <div id="adsConfigDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex justify-end">
+    <div class="drawer-anim bg-white w-full max-w-lg h-full shadow-2xl flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <div id="adsConfigEyebrow" class="text-[10px] font-bold uppercase text-fpt-orange">Cấu hình cơ bản</div>
+          <h3 id="adsConfigTitle" class="text-sm font-bold text-slate-900">Chiến dịch</h3>
+        </div>
+        <button type="button" onclick="closeAdsConfigDrawer()" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <form id="adsConfigForm" onsubmit="saveAdsConfig(event)" class="p-5 space-y-3 overflow-y-auto flex-1 text-xs">
+        <input type="hidden" id="cfgLevel" />
+        <input type="hidden" id="cfgId" />
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tên hiển thị *</label>
+          <input id="cfgName" required type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+        </div>
+
+        <!-- Campaign fields -->
+        <div id="cfgCampaignFields" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Kênh quảng cáo</label>
+              <select id="cfgChannel" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                <option value="Facebook Ads">Facebook Ads</option>
+                <option value="Google Ads">Google Ads</option>
+                <option value="TikTok Ads">TikTok Ads</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Mục tiêu chiến dịch</label>
+              <select id="cfgObjective" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                <option value="Nhận diện (Awareness -> Messenger)">Nhận diện (Awareness → Messenger)</option>
+                <option value="Tin nhắn (Messages / Leads)">Tin nhắn (Messages / Leads)</option>
+                <option value="Lưu lượng truy cập (Traffic)">Lưu lượng truy cập (Traffic)</option>
+                <option value="Chuyển đổi (Leads Form)">Chuyển đổi (Leads Form)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Cơ chế ngân sách</label>
+              <select id="cfgBudgetType" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                <option value="Ngân sách chiến dịch (CBO)">Ngân sách chiến dịch (CBO)</option>
+                <option value="Ngân sách nhóm (ABO)">Ngân sách nhóm (ABO)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Ngân sách / ngày (VNĐ)</label>
+              <input id="cfgCmpBudget" type="number" min="0" step="10000" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Ngày bắt đầu</label>
+              <input id="cfgStartDate" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Ngày kết thúc</label>
+              <input id="cfgEndDate" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Ghi chú cấu hình</label>
+            <textarea id="cfgCmpNote" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+          </div>
+        </div>
+
+        <!-- Ad Set fields -->
+        <div id="cfgAdsetFields" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Thuộc chiến dịch</label>
+              <select id="cfgAsCampaignId" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Ngân sách nhóm / ngày (VNĐ)</label>
+              <input id="cfgAsBudget" type="number" min="0" step="10000" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Mục tiêu tối ưu</label>
+              <select id="cfgOptGoal" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                <option value="Cuộc trò chuyện qua tin nhắn">Cuộc trò chuyện qua tin nhắn</option>
+                <option value="Tin nhắn mới">Tin nhắn mới</option>
+                <option value="Lượt tiếp cận / Tương tác">Lượt tiếp cận / Tương tác</option>
+                <option value="Lượt nhấp vào trang đích">Lượt nhấp vào trang đích</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Vị trí địa lý</label>
+              <input id="cfgLocation" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Độ tuổi từ</label>
+              <input id="cfgAgeMin" type="number" min="13" max="65" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Đến</label>
+              <input id="cfgAgeMax" type="number" min="13" max="65" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tệp tùy chỉnh (Custom Audience)</label>
+            <input id="cfgCustomAudience" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Loại trừ tệp (Excluded)</label>
+            <input id="cfgExcludedAudience" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Vị trí hiển thị (Placements)</label>
+            <input id="cfgPlacements" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+
+        <!-- Ad fields -->
+        <div id="cfgAdFields" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Thuộc nhóm chiến dịch</label>
+              <select id="cfgAdAdsetId" onchange="syncAdCampaignFromAdset()" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></select>
+              <div id="cfgAdCampaignHint" class="text-[10px] text-slate-500 mt-1 truncate">Chiến dịch: —</div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Định dạng</label>
+              <select id="cfgFormat" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                <option value="Bài viết ẩn (Dark Post)">Bài viết ẩn (Dark Post)</option>
+                <option value="Carousel (3 thẻ)">Carousel (3 thẻ)</option>
+                <option value="Video ngắn">Video ngắn</option>
+                <option value="Ảnh đơn">Ảnh đơn</option>
+                <option value="Responsive Search Ad">Responsive Search Ad</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Post ID / Creative ID</label>
+              <input id="cfgPostId" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Nút kêu gọi (CTA)</label>
+              <select id="cfgCta" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                <option value="Gửi tin nhắn">Gửi tin nhắn</option>
+                <option value="Tìm hiểu thêm">Tìm hiểu thêm</option>
+                <option value="Đăng ký ngay">Đăng ký ngay</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Bài viết / Landing liên kết</label>
+            <select id="cfgLinkedArticleId" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">UTM Parameters</label>
+            <input id="cfgUtm" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nội dung quảng cáo (Primary Text)</label>
+            <textarea id="cfgCopy" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+          </div>
+        </div>
+
+        <!-- Shared Status & Approval -->
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Trạng thái chạy</label>
+            <select id="cfgRunStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option value="Đang chạy">Đang chạy</option>
+              <option value="Tạm dừng">Tạm dừng</option>
+              <option value="Chờ duyệt">Chờ duyệt</option>
+              <option value="Cần sửa">Cần sửa</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Trạng thái duyệt</label>
+            <select id="cfgApproval" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option value="Chờ duyệt">Chờ duyệt</option>
+              <option value="Đã duyệt">Đã duyệt</option>
+              <option value="Yêu cầu sửa">Yêu cầu sửa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2">
+          <button type="button" onclick="closeAdsConfigDrawer()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Hủy</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-fpt-blue text-white font-semibold">Lưu cấu hình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REAL-TIME ADS COMMENT DRAWER -->
+  <div id="commentDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex justify-end">
+    <div class="drawer-anim bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <div class="text-[10px] font-bold uppercase text-fpt-blue">Nhận xét Quảng cáo</div>
+          <h3 id="commentAdTitle" class="text-sm font-bold text-slate-900 truncate max-w-[300px]"></h3>
+        </div>
+        <button type="button" onclick="closeCommentDrawer()" class="text-slate-400 hover:text-slate-700 text-lg">&times;</button>
+      </div>
+      <div id="commentList" class="p-4 space-y-2.5 overflow-y-auto flex-1 bg-slate-50/50 text-xs"></div>
+      <form onsubmit="submitComment(event)" class="p-3.5 border-t border-slate-200 bg-white flex gap-2">
+        <input id="commentInput" required type="text" placeholder="Nhập nhận xét nội dung..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-fpt-blue text-white text-xs font-semibold">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change password modal -->
+  <div id="changePasswordModal" class="hidden fixed inset-0 z-[150] bg-slate-900/50 flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div><h2 class="text-base font-extrabold text-slate-900">Đổi mật khẩu</h2><p class="text-[11px] text-slate-500 mt-1">Cập nhật mật khẩu cho tài khoản đang đăng nhập.</p></div>
+        <button type="button" id="closeChangePassword" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+      <form id="changePasswordForm" class="p-5 space-y-3">
+        <div><label for="currentPassword" class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu hiện tại</label><input id="currentPassword" type="password" autocomplete="current-password" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm" /></div>
+        <div><label for="newPassword" class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu mới</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm" /><p class="text-[10px] text-slate-400 mt-1">Ít nhất 8 ký tự.</p></div>
+        <div><label for="confirmNewPassword" class="block text-xs font-semibold text-slate-700 mb-1">Xác nhận mật khẩu mới</label><input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm" /></div>
+        <div id="changePasswordMessage" class="hidden rounded-lg px-3 py-2 text-xs" role="alert"></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" id="cancelChangePassword" class="px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold">Hủy</button><button type="submit" id="saveNewPassword" class="px-4 py-2 rounded-lg bg-fpt-orange text-white text-xs font-bold">Lưu mật khẩu mới</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+<script src="/sync.js"></script>
+<script>
+(() => {
+  const modal = document.getElementById('changePasswordModal');
+  const form = document.getElementById('changePasswordForm');
+  const message = document.getElementById('changePasswordMessage');
+  const close = () => { modal.classList.add('hidden'); form.reset(); message.className = 'hidden rounded-lg px-3 py-2 text-xs'; message.textContent = ''; };
+  const open = () => { modal.classList.remove('hidden'); document.getElementById('currentPassword').focus(); };
+  ['openChangePassword','openChangePasswordMobile'].forEach(id => document.getElementById(id)?.addEventListener('click', open));
+  ['closeChangePassword','cancelChangePassword'].forEach(id => document.getElementById(id)?.addEventListener('click', close));
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+
+  async function logout() {
+    if (!confirm('Bạn có chắc chắn muốn đăng xuất?')) return;
+    try { await fetch('/api/logout', { method: 'POST' }); } finally { window.location.replace('/login'); }
+  }
+  ['logoutButton','logoutButtonMobile'].forEach(id => document.getElementById(id)?.addEventListener('click', logout));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const button = document.getElementById('saveNewPassword');
+    button.disabled = true; button.textContent = 'Đang cập nhật...';
+    message.className = 'hidden rounded-lg px-3 py-2 text-xs';
+    try {
+      const response = await fetch('/api/change-password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPassword: document.getElementById('currentPassword').value,
+          newPassword: document.getElementById('newPassword').value,
+          confirmPassword: document.getElementById('confirmNewPassword').value
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Không thể đổi mật khẩu.');
+      message.textContent = 'Đổi mật khẩu thành công. Lần đăng nhập sau hãy dùng mật khẩu mới.';
+      message.className = 'rounded-lg px-3 py-2 text-xs border border-emerald-200 bg-emerald-50 text-emerald-700';
+      form.reset();
+      setTimeout(close, 1800);
+    } catch (error) {
+      message.textContent = error.message || 'Có lỗi xảy ra.';
+      message.className = 'rounded-lg px-3 py-2 text-xs border border-rose-200 bg-rose-50 text-rose-700';
+    } finally { button.disabled = false; button.textContent = 'Lưu mật khẩu mới'; }
+  });
+
+  fetch('/api/me').then(r => r.ok ? r.json() : null).then(user => {
+    if (!user) return;
+    const names = { manager: 'Quản lý', writer: 'Người viết bài', staff: 'Nhân viên' };
+    const label = document.getElementById('signedInUser');
+    if (label) label.textContent = `${user.username} · ${names[user.role] || user.role}`;
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
