@@ -2,7 +2,7 @@
   "name": "fpt-digital",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -i scripts/tailwind.css -o public/tailwind.css --minify",
+    "build:css": "tailwindcss -i scripts/tailwind.css -o public/css/tailwind.css --minify",
     "db:local": "wrangler d1 migrations apply fpt-digital --local && wrangler d1 execute fpt-digital --local --file=scripts/seed.sql",
     "db:remote": "wrangler d1 migrations apply fpt-digital --remote && wrangler d1 execute fpt-digital --remote --file=scripts/seed.sql",
     "dev": "npm run build:css && wrangler dev",

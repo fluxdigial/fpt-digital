@@ -1,0 +1,23 @@
+    let state = {
+      articles: [],
+      campaigns: [],
+      adsets: [],
+      ads: [],
+      adsLevel: 'campaigns',
+      selectedCampaignId: null,
+      selectedAdsetId: null,
+      selectedCampaignIds: [],
+      selectedAdsetIds: [],
+      selectedAdIds: [],
+      dashPeriod: 'month',
+      dashDateRef: new Date().toISOString().slice(0, 10),
+      role: 'staff',
+      user: { fullName: '', permissions: [] },
+      density: 'compact',
+      view: 'website',
+      onlyAdsTag: false,
+      draggedId: null,
+      activeCommentAdId: null,
+      pendingRequireUrl: null,
+      importMode: 'json'
+    };

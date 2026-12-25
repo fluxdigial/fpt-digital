@@ -12,8 +12,7 @@ async function loadState() {
   try {
     const res = await fetch('/api/state');
     if (!res.ok) throw new Error(res.status);
-    const { role, records, orders } = await res.json();
-    state.role = role;
+    const { records, orders } = await res.json();
     for (const key in synced) delete synced[key];
     for (const c of COLLECTIONS) {
       const ids = JSON.parse(orders.find(o => o.collection === c)?.ids ?? '[]');
@@ -31,9 +30,6 @@ async function loadState() {
     loaded = false;
     showToast('Không tải được dữ liệu, hãy tải lại trang');
   }
-  const select = document.getElementById('roleSelect');
-  select.value = state.role;
-  select.disabled = true;
 }
 
 function persistState() {
